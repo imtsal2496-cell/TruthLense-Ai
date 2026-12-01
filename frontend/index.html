@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruthLens – Multi-Modal AI Content Detector & Fact-Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="brand-header">
+        <img src="./assets/logo.svg" alt="TruthLens Logo" />
+        <div>
+          <div class="brand-title" data-i18n="app_name">TruthLens</div>
+          <div class="brand-sub">Forensics & Fact-Check</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-section="dashboard">🏠 <span data-i18n="nav_dashboard">Dashboard</span></button>
+        <button class="nav-btn" data-section="detector">🔬 <span data-i18n="nav_detector">AI Detector</span></button>
+        <button class="nav-btn" data-section="privacy">🛡️ <span data-i18n="nav_privacy">Privacy Guard</span></button>
+        <button class="nav-btn" data-section="factcheck">🌐 <span data-i18n="nav_factcheck">Fact Checker</span></button>
+        <button class="nav-btn" data-section="assistant">💬 <span data-i18n="nav_assistant">AI Assistant</span></button>
+        <button class="nav-btn" data-section="history">🕘 <span data-i18n="nav_history">History</span></button>
+        <button class="nav-btn" data-section="settings">⚙️ <span data-i18n="nav_settings">Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="backend-status-pill">
+          <span class="status-dot"></span><span>Connecting...</span>
+        </div>
+        <span>In-Memory Privacy Mode</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <span style="font-weight:600;font-size:0.95rem;" data-i18n="app_tagline">Multi-Modal AI Content Detector, Privacy Guard & Live Fact-Checker</span>
+        </div>
+        <div class="topbar-right">
+          <select id="lang-switcher" class="control-select" aria-label="UI Language">
+            <option value="en">English</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ar">العربية (Arabic)</option>
+          </select>
+          <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark or light mode">☀️ Light</button>
+        </div>
+      </header>
+
+      <main class="workspace-body">
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section">
+          <div class="glass-card hero-banner">
+            <div class="hero-badge" data-i18n="hero_badge">Multi-Signal Forensics & Live Verification</div>
+            <h1 class="hero-title" data-i18n="hero_title">Verify Reality Across Text, Media, PDFs & News</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Calibrated ensemble AI detection, pixel-level heatmaps, in-memory PII redaction, and source-backed live fact-checking in one transparent workspace.
+            </p>
+
+            <div class="dropzone" id="hero-dropzone">
+              <input type="file" id="hero-file-input" class="hidden" accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp,.bmp,.mp4,.mov,.avi,.mkv,.webm" />
+              <div style="font-size:2rem;margin-bottom:0.4rem;">📂</div>
+              <div style="font-weight:600;font-size:1.05rem;" data-i18n="dropzone_title">Drop any Text, Image, Video, or PDF here</div>
+              <div style="color:var(--text-secondary);font-size:0.86rem;margin-top:0.25rem;" data-i18n="dropzone_subtitle">
+                Or paste text / URL below. Files are auto-routed and deleted immediately after analysis.
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap;">
+              <input id="hero-quick-text" class="input-modern" style="flex:1;min-width:240px;" placeholder="Paste text, a news URL, or a claim to route directly..." data-i18n-placeholder="hero_quick_placeholder" />
+              <button class="btn-primary" id="btn-quick-text" data-i18n="btn_analyze">Analyze Now</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="glass-card">
+              <h3 data-i18n="card_ai_title">📝 AI Content Detection</h3>
+              <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:0.4rem;" data-i18n="card_ai_desc">RoBERTa + Perplexity + Burstiness + Image Heatmaps + Video Temporal Flow + PDF Page Scans.</p>
+            </div>
+            <div class="glass-card">
+              <h3 data-i18n="card_privacy_title">🛡️ Privacy Protection</h3>
+              <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:0.4rem;" data-i18n="card_privacy_desc">In-memory PII detection for CNIC, phones (+92/global), IBAN, cards (Luhn), NER & one-click masking.</p>
+            </div>
+            <div class="glass-card">
+              <h3 data-i18n="card_fc_title">🌐 Live Fact-Checking</h3>
+              <p style="color:var(--text-secondary);font-size:0.88rem;margin-top:0.4rem;" data-i18n="card_fc_desc">Extracts claims, searches trusted sources & fact-check orgs, and never guesses when unverified.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI DETECTOR VIEW -->
+        <section id="view-detector" class="view-section hidden">
+          <div class="tab-bar">
+            <button class="tab-pill active" data-detector-tab="text" data-i18n="tab_text">Text</button>
+            <button class="tab-pill" data-detector-tab="image" data-i18n="tab_image">Image</button>
+            <button class="tab-pill" data-detector-tab="video" data-i18n="tab_video">Video</button>
+            <button class="tab-pill" data-detector-tab="pdf" data-i18n="tab_pdf">PDF</button>
+          </div>
+
+          <!-- TEXT PANEL -->
+          <div id="panel-text" class="detector-panel">
+            <div class="glass-card">
+              <div class="privacy-strip">🔒 <span data-i18n="privacy_notice">Privacy by Design: All text, documents, and images are processed strictly in memory and never logged or stored on disk.</span></div>
+              <textarea id="text-input" class="textarea-modern" placeholder="Paste English, Urdu, Hindi, Arabic or multilingual text here (minimum 10 characters)..."></textarea>
+              <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.9rem;">
+                <button class="btn-primary" id="btn-analyze-text" data-i18n="btn_analyze">Analyze Now</button>
+                <button class="btn-secondary" id="btn-sample-text" data-i18n="btn_sample">Try Sample</button>
+                <button class="btn-secondary" id="btn-clear-text" data-i18n="btn_clear">Clear</button>
+              </div>
+              <div id="text-progress" class="stepper-box hidden"></div>
+            </div>
+            <div id="text-result-mount"></div>
+          </div>
+
+          <!-- IMAGE PANEL (Activated in Phase 2) -->
+          <div id="panel-image" class="detector-panel hidden">
+            <div class="glass-card">
+              <div class="privacy-strip">🔒 Images are analysed in memory and deleted immediately after processing.</div>
+              <div class="dropzone" id="image-dropzone">
+                <input type="file" id="image-file-input" class="hidden" accept=".png,.jpg,.jpeg,.webp,.bmp" />
+                <div style="font-size:2rem;">🖼️</div>
+                <div style="font-weight:600;">Drop an image or click to choose (PNG, JPG, WEBP, BMP)</div>
+                <div id="image-file-name" style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.3rem;"></div>
+              </div>
+              <div style="margin-top:0.9rem;"><button class="btn-primary" id="btn-analyze-image">Analyze Image</button></div>
+              <div id="image-progress" class="stepper-box hidden"></div>
+            </div>
+            <div id="image-result-mount"></div>
+          </div>
+
+          <!-- VIDEO PANEL (Activated in Phase 5) -->
+          <div id="panel-video" class="detector-panel hidden">
+            <div class="glass-card">
+              <div class="privacy-strip">🔒 Videos are analysed in a background job and deleted from the server right after processing.</div>
+              <div class="dropzone" id="video-dropzone">
+                <input type="file" id="video-file-input" class="hidden" accept=".mp4,.mov,.avi,.mkv,.webm" />
+                <div style="font-size:2rem;">🎬</div>
+                <div style="font-weight:600;">Drop a video or click to choose (MP4, MOV, AVI, MKV, WEBM)</div>
+                <div id="video-file-name" style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.3rem;"></div>
+              </div>
+              <div style="margin-top:0.9rem;"><button class="btn-primary" id="btn-analyze-video">Analyze Video</button></div>
+              <div id="video-progress" class="stepper-box hidden"></div>
+            </div>
+            <div id="video-result-mount"></div>
+          </div>
+
+          <!-- PDF PANEL (Activated in Phase 3) -->
+          <div id="panel-pdf" class="detector-panel hidden">
+            <div class="glass-card">
+              <div class="privacy-strip">🔒 PDFs are analysed in memory and deleted immediately after processing.</div>
+              <div class="dropzone" id="pdf-dropzone">
+                <input type="file" id="pdf-file-input" class="hidden" accept=".pdf" />
+                <div style="font-size:2rem;">📄</div>
+                <div style="font-weight:600;">Drop a PDF or click to choose</div>
+                <div id="pdf-file-name" style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.3rem;"></div>
+              </div>
+              <div style="margin-top:0.9rem;"><button class="btn-primary" id="btn-analyze-pdf">Analyze PDF</button></div>
+              <div id="pdf-progress" class="stepper-box hidden"></div>
+            </div>
+            <div id="pdf-result-mount"></div>
+          </div>
+        </section>
+
+        <!-- PRIVACY GUARD VIEW (Phase 3) -->
+        <section id="view-privacy" class="view-section hidden">
+          <div class="glass-card">
+            <div class="privacy-strip">🔒 Privacy by design: scanned in memory only. Nothing is stored or logged.</div>
+            <textarea id="privacy-input" class="textarea-modern" placeholder="Paste text to scan for personal data (emails, phones, CNIC, cards, IBAN, IPs, addresses, names)..."></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.9rem;align-items:center;">
+              <input type="file" id="privacy-file-input" accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp,.bmp" style="color:var(--text-secondary);font-size:0.85rem;" />
+              <button class="btn-primary" id="btn-scan-privacy">Scan for Personal Data</button>
+            </div>
+            <div id="privacy-progress" class="stepper-box hidden"></div>
+          </div>
+          <div id="privacy-result-mount"></div>
+        </section>
+
+        <!-- FACT CHECKER VIEW (Phase 4) -->
+        <section id="view-factcheck" class="view-section hidden">
+          <div class="glass-card">
+            <h2 style="margin-bottom:.4rem;" data-i18n="fc_title">Live Fact Checker</h2>
+            <p style="color:var(--text-secondary);font-size:.9rem;margin-bottom:1rem;" data-i18n="fc_subtitle">Paste a claim, a news article, or a URL. Claims are checked against live trusted sources; with no reliable evidence the answer is UNVERIFIED.</p>
+            <input id="fc-url" class="input-modern" style="margin-bottom:.7rem;" placeholder="https://news-site.com/article (optional)" />
+            <textarea id="fc-text" class="textarea-modern" placeholder="Or paste a claim / article text here..."></textarea>
+            <div style="margin-top:.9rem;"><button class="btn-primary" id="btn-factcheck" data-i18n="fc_button">Check Facts</button></div>
+            <div id="fc-progress" class="stepper-box hidden"></div>
+          </div>
+          <div id="fc-result-mount"></div>
+        </section>
+
+        <!-- AI ASSISTANT VIEW (Phase 4) -->
+        <section id="view-assistant" class="view-section hidden">
+          <div class="glass-card">
+            <h2 style="margin-bottom:.3rem;" data-i18n="chat_title">AI Assistant</h2>
+            <p id="chat-context-label" style="color:var(--text-secondary);font-size:.85rem;margin-bottom:.8rem;">No result attached. Run an analysis, then press “Ask AI Assistant”.</p>
+            <div id="chat-log" class="chat-log"></div>
+            <div style="display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap;">
+              <input id="chat-input" class="input-modern" style="flex:1;min-width:220px;" placeholder="Ask in any language, e.g. is result ko Urdu me samjhao" data-i18n-placeholder="chat_placeholder" />
+              <button class="btn-primary" id="btn-chat-send" data-i18n="chat_send">Send</button>
+            </div>
+            <div style="display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap;">
+              <button class="btn-secondary chat-chip">Explain this result simply</button>
+              <button class="btn-secondary chat-chip">is result ko Urdu me samjhao</button>
+              <button class="btn-secondary chat-chip">What should I do next?</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- HISTORY VIEW -->
+        <section id="view-history" class="view-section hidden">
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+              <h2>Local Analysis History</h2>
+              <button class="btn-secondary" id="btn-clear-history">Clear History</button>
+            </div>
+            <div id="history-list-mount"></div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section id="view-settings" class="view-section hidden">
+          <div class="glass-card">
+            <h2 style="margin-bottom:1rem;">Settings</h2>
+            <label style="display:block;font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.4rem;">Custom Backend API URL (leave blank for same-origin)</label>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <input id="settings-api-url" class="input-modern" style="max-width:420px;" placeholder="https://your-backend.onrender.com" />
+              <button class="btn-primary" id="btn-save-settings">Save</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer" data-i18n="footer_disclaimer">
+        TruthLens provides probabilistic statistical estimates and retrieved web context—never 100% certainty or legal proof.
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="./js/config.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
