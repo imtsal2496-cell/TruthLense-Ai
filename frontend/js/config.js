@@ -1,0 +1,7 @@
+/**
+ * Set API_BASE_URL to your deployed backend, e.g. "https://truthlens-api.onrender.com"
+ * (no trailing slash). This is the only line you need to edit for deployment.
+ */
+window.TRUTHLENS_CONFIG = {
+  API_BASE_URL: "https://YOUR-BACKEND-URL"
+};
