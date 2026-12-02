@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tl-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="tl-core" x1="20" y1="20" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#0B1224" stroke="url(#tl-grad)" stroke-width="2.5"/>
+  <circle cx="30" cy="30" r="14" stroke="url(#tl-grad)" stroke-width="3"/>
+  <circle cx="30" cy="30" r="7" fill="url(#tl-core)" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="28" cy="28" r="2.2" fill="#E0F2FE"/>
+  <path d="M40.5 40.5L50 50" stroke="url(#tl-grad)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M19 16L22 13M41 16L38 13" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+</svg>
