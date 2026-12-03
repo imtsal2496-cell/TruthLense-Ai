@@ -1,0 +1,29 @@
+{
+  "_comment": "Editable. Add or remove domains freely. 'tier' drives ranking: 1 = fact-check orgs/wire agencies/official, 2 = major outlets/academic. Subdomains match automatically (e.g. news.bbc.co.uk).",
+  "categories": {
+    "fact_check_orgs": {
+      "tier": 1,
+      "domains": ["snopes.com", "politifact.com", "factcheck.org", "fullfact.org", "factcheck.afp.com", "reuters.com/fact-check", "apnews.com/hub/ap-fact-check", "boomlive.in", "altnews.in", "dawn.com/trends", "misbar.com", "leadstories.com", "africacheck.org"]
+    },
+    "news_agencies": {
+      "tier": 1,
+      "domains": ["reuters.com", "apnews.com", "afp.com", "bbc.com", "bbc.co.uk", "dawn.com", "aljazeera.com", "thenews.com.pk", "tribune.com.pk", "geo.tv", "npr.org", "theguardian.com", "nytimes.com", "washingtonpost.com", "dw.com", "france24.com"]
+    },
+    "international_orgs": {
+      "tier": 1,
+      "domains": ["who.int", "un.org", "unicef.org", "worldbank.org", "imf.org", "ifrc.org", "icrc.org", "europa.eu", "nasa.gov", "ipcc.ch"]
+    },
+    "government": {
+      "tier": 1,
+      "domains": ["gov.pk", "gov.uk", "gov", "gov.in", "mil", "cdc.gov", "nih.gov", "fda.gov", "usa.gov"]
+    },
+    "academic": {
+      "tier": 2,
+      "domains": ["edu", "ac.uk", "edu.pk", "ac.in", "nature.com", "science.org", "thelancet.com", "nejm.org", "pubmed.ncbi.nlm.nih.gov", "arxiv.org", "jstor.org", "sciencedirect.com", "springer.com"]
+    },
+    "reference": {
+      "tier": 2,
+      "domains": ["wikipedia.org", "britannica.com"]
+    }
+  }
+}
